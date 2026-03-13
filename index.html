@@ -1,0 +1,3130 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islombek Karimov | Ultra Premium Portfolio</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Premium Light Theme */
+        :root {
+            --bg-primary: #f8faff;
+            --bg-secondary: #ffffff;
+            --text-primary: #0b1b33;
+            --text-secondary: #1e2f4a;
+            --text-muted: #4a5b75;
+            --accent-primary: #2563eb;
+            --accent-secondary: #7c3aed;
+            --accent-tertiary: #db2777;
+            --accent-gradient: linear-gradient(135deg, #2563eb, #7c3aed, #db2777);
+            --accent-gradient-simple: linear-gradient(135deg, #2563eb, #7c3aed);
+            --card-bg: #ffffff;
+            --card-border: rgba(0, 0, 0, 0.06);
+            --navbar-bg: rgba(255, 255, 255, 0.95);
+            --shadow-sm: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 40px 70px -15px rgba(37, 99, 235, 0.3);
+            --shadow-hover: 0 30px 60px -15px rgba(124, 58, 237, 0.4);
+            --skill-bg: #e0e7ff;
+            --skill-text: #1e3a8a;
+            --footer-bg: #0b1b33;
+            --footer-text: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
+        }
+
+        /* Premium Dark Theme */
+        body.dark-theme {
+            --bg-primary: #030712;
+            --bg-secondary: #111827;
+            --text-primary: #f9fafb;
+            --text-secondary: #e5e7eb;
+            --text-muted: #9ca3af;
+            --accent-primary: #60a5fa;
+            --accent-secondary: #c084fc;
+            --accent-tertiary: #f472b6;
+            --accent-gradient: linear-gradient(135deg, #60a5fa, #c084fc, #f472b6);
+            --accent-gradient-simple: linear-gradient(135deg, #60a5fa, #c084fc);
+            --card-bg: #1f2937;
+            --card-border: rgba(255, 255, 255, 0.05);
+            --navbar-bg: rgba(17, 24, 39, 0.95);
+            --shadow-sm: 0 10px 30px -15px rgba(0, 0, 0, 0.5);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            --shadow-lg: 0 40px 70px -15px rgba(96, 165, 250, 0.3);
+            --shadow-hover: 0 30px 60px -15px rgba(192, 132, 252, 0.4);
+            --skill-bg: #1e3a8a;
+            --skill-text: #bfdbfe;
+            --footer-bg: #030712;
+            --footer-text: #94a3b8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-gradient);
+            border-radius: 10px;
+            border: 3px solid var(--bg-primary);
+        }
+
+        /* ========== PREMIUM NAVBAR WITH GLASS EFFECT ========== */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1400px;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 15px 30px;
+            border-radius: 100px;
+            border: 1px solid var(--card-border);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            letter-spacing: -1px;
+        }
+
+        /* 3D Hamburger Menu */
+        .hamburger-menu {
+            width: 60px;
+            height: 60px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hamburger-menu::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            transition: 0.4s;
+            z-index: 0;
+        }
+
+        .hamburger-menu:hover::before {
+            left: 0;
+        }
+
+        .hamburger-menu:hover .line {
+            background: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .line {
+            width: 30px;
+            height: 4px;
+            background: var(--text-primary);
+            border-radius: 4px;
+            transition: 0.4s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hamburger-menu.active .line:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+            width: 25px;
+        }
+
+        .hamburger-menu.active .line:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .hamburger-menu.active .line:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+            width: 25px;
+        }
+
+        /* Premium Mega Dropdown */
+        .nav-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            width: 90%;
+            max-width: 1300px;
+            background: var(--card-bg);
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--card-border);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1001;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(20px);
+        }
+
+        .dropdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .dropdown-item {
+            background: var(--bg-primary);
+            padding: 25px;
+            border-radius: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.4s;
+            border: 1px solid var(--card-border);
+            text-decoration: none;
+            color: var(--text-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            transition: 0.4s;
+            z-index: 0;
+        }
+
+        .dropdown-item:hover::before {
+            left: 0;
+        }
+
+        .dropdown-item i,
+        .dropdown-item span {
+            position: relative;
+            z-index: 1;
+            transition: 0.3s;
+        }
+
+        .dropdown-item:hover i,
+        .dropdown-item:hover span {
+            color: white;
+        }
+
+        .dropdown-item i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dropdown-item:hover i {
+            background: white;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dropdown-item span {
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: block;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .theme-toggle,
+        .lang-toggle,
+        .admin-toggle {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.4s;
+            font-size: 1.4rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before,
+        .lang-toggle::before,
+        .admin-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            transition: 0.4s;
+            z-index: 0;
+        }
+
+        .theme-toggle:hover::before,
+        .lang-toggle:hover::before,
+        .admin-toggle:hover::before {
+            left: 0;
+        }
+
+        .theme-toggle:hover i,
+        .lang-toggle:hover i,
+        .admin-toggle:hover i {
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .lang-selector {
+            position: relative;
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 20px;
+            display: none;
+            min-width: 200px;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-selector:hover .lang-dropdown {
+            display: block;
+        }
+
+        .lang-option {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: 0.3s;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .lang-option:hover {
+            background: var(--accent-gradient-simple);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .lang-option.active {
+            background: var(--accent-gradient-simple);
+            color: white;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            padding: 200px 0 100px;
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-primary));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent-primary)15, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: pulse 8s infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--accent-secondary)15, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 8s infinite reverse;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.5;
+            }
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            background: var(--skill-bg);
+            color: var(--skill-text);
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 30px;
+            border: 1px solid var(--accent-primary)40;
+            backdrop-filter: blur(5px);
+            animation: slideInLeft 1s;
+        }
+
+        .hero-content h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 1s 0.2s backwards;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin-bottom: 35px;
+            animation: slideInLeft 1s 0.4s backwards;
+        }
+
+        .hero-image {
+            flex: 1;
+            background: var(--accent-gradient);
+            border-radius: 40% 60% 40% 60% / 60% 40% 60% 40%;
+            padding: 60px;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15rem;
+            filter: drop-shadow(0 40px 60px var(--accent-primary)80);
+            animation: float 6s ease-in-out infinite, slideInRight 1s;
+            color: white;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 70px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 25px 45px var(--accent-primary)70;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 35px 60px var(--accent-primary)90;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent-primary);
+            color: var(--accent-primary);
+            padding: 18px 48px;
+            border-radius: 70px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 25px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--accent-gradient);
+            transition: 0.4s;
+            z-index: -1;
+        }
+
+        .btn-outline:hover::before {
+            width: 100%;
+        }
+
+        .btn-outline:hover {
+            color: white;
+            border-color: transparent;
+            transform: translateY(-8px);
+        }
+
+        /* ========== SECTIONS ========== */
+        .page-section {
+            padding: 100px 0;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-align: center;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 900px;
+            margin: 0 auto 60px;
+            font-size: 1.3rem;
+        }
+
+        /* ========== STATS CARDS ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: 0.5s;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-gradient);
+            opacity: 0.1;
+            transition: 0.5s;
+        }
+
+        .stat-card:hover::before {
+            left: 0;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            color: var(--accent-primary);
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 3.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== INFO GRID ========== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 25px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .info-header h3 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            padding: 10px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .info-list li:hover {
+            background: var(--skill-bg);
+            transform: translateX(10px);
+        }
+
+        .info-list i {
+            color: var(--accent-primary);
+            width: 25px;
+            font-size: 1.3rem;
+        }
+
+        .info-list strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        /* ========== MENTORS SECTION ========== */
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .mentor-card {
+            background: var(--card-bg);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: 0.5s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mentor-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mentor-header {
+            background: var(--accent-gradient);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .mentor-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 5px solid white;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .mentor-header h3 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .mentor-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .mentor-body {
+            padding: 40px;
+        }
+
+        .mentor-body p {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .mentor-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--bg-primary);
+            border-radius: 30px;
+        }
+
+        .mentor-detail i {
+            width: 40px;
+            height: 40px;
+            border-radius: 15px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .mentor-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .mentor-skill {
+            background: var(--skill-bg);
+            color: var(--skill-text);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* ========== PROJECTS GRID ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            cursor: pointer;
+            transition: 0.5s;
+            height: 400px;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            height: 150px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .project-preview {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tag {
+            background: var(--skill-bg);
+            color: var(--skill-text);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ========== CERTIFICATES GRID ========== */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .certificate-card {
+            background: var(--card-bg);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: 0.5s;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-15px) rotate(1deg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .certificate-image {
+            height: 200px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            position: relative;
+        }
+
+        .certificate-image::after {
+            content: '📜';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .certificate-content {
+            padding: 30px;
+        }
+
+        .certificate-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .certificate-issuer {
+            color: var(--accent-primary);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .certificate-date {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .certificate-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--skill-bg);
+            color: var(--skill-text);
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        /* ========== SKILLS CLOUD ========== */
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .skill-chip {
+            background: var(--skill-bg);
+            color: var(--skill-text);
+            padding: 15px 30px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border: 1px solid var(--accent-primary)40;
+            transition: 0.5s;
+            cursor: default;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .skill-chip:hover {
+            background: var(--accent-gradient);
+            color: white;
+            transform: scale(1.15) rotate(2deg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ========== PARTNERS ========== */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .partner-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: 0.5s;
+        }
+
+        .partner-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .partner-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 30px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .partner-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .partner-card p {
+            color: var(--text-muted);
+        }
+
+        /* ========== FAQ ========== */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .faq-item:hover {
+            transform: translateX(10px);
+            background: var(--accent-gradient);
+            color: white;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question h3 {
+            font-size: 1.3rem;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.4s;
+            color: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 20px;
+        }
+
+        .faq-item:hover .faq-answer {
+            color: white;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: 0.5s;
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 8rem;
+            color: var(--accent-primary);
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .author-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 25px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--text-muted);
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 25px;
+            background: var(--bg-primary);
+            border: 2px solid var(--card-border);
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            transition: 0.4s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-primary);
+            outline: none;
+            box-shadow: 0 0 0 5px var(--accent-primary)20;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 35px;
+            padding: 15px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .contact-info-item:hover {
+            background: var(--skill-bg);
+            transform: translateX(15px);
+        }
+
+        .contact-info-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 25px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        /* ========== WORK PROCESS ========== */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .process-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: 0.5s;
+            position: relative;
+        }
+
+        .process-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .process-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 20px;
+            background: var(--accent-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0 auto 25px;
+        }
+
+        .process-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* ========== SUCCESS STORIES ========== */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .story-card {
+            background: var(--card-bg);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            transition: 0.5s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .story-image {
+            height: 200px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .story-content {
+            padding: 30px;
+        }
+
+        .story-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .story-content p {
+            color: var(--text-secondary);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 100px 0 30px;
+            border-radius: 80px 80px 0 0;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #a5b4fc;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 20px;
+        }
+
+        .footer-col a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .footer-col a:hover {
+            color: white;
+            padding-left: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            transition: 0.4s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gradient);
+            transform: translateY(-10px) rotate(360deg);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #334155;
+            color: var(--footer-text);
+            font-size: 1.1rem;
+        }
+
+        /* ========== PREMIUM MODAL ========== */
+        .premium-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .premium-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 60px;
+            max-width: 900px;
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--danger);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        /* ========== ULTRA ADMIN PANEL ========== */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(30px);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .admin-modal.active {
+            display: flex;
+        }
+
+        .admin-content {
+            background: var(--card-bg);
+            padding: 60px;
+            border-radius: 60px;
+            max-width: 1200px;
+            width: 95%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid var(--card-border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            padding: 15px 30px;
+            border-radius: 40px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.4s;
+            border: 1px solid var(--card-border);
+        }
+
+        .admin-tab:hover,
+        .admin-tab.active {
+            background: var(--accent-gradient);
+            color: white;
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .admin-item {
+            background: var(--bg-primary);
+            padding: 25px;
+            border-radius: 30px;
+            border: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-item-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .admin-item-info p {
+            color: var(--text-muted);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .admin-btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .admin-btn-primary {
+            background: var(--accent-gradient);
+            color: white;
+        }
+
+        .admin-btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .admin-btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .admin-form {
+            background: var(--bg-primary);
+            padding: 40px;
+            border-radius: 40px;
+            margin-top: 30px;
+        }
+
+        .admin-form-group {
+            margin-bottom: 25px;
+        }
+
+        .admin-form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .admin-form-group input,
+        .admin-form-group textarea,
+        .admin-form-group select {
+            width: 100%;
+            padding: 18px 25px;
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dropdown-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .projects-grid,
+            .certificates-grid,
+            .process-grid,
+            .stories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dropdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero .container {
+                flex-direction: column;
+            }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .info-grid,
+            .mentors-grid,
+            .partners-grid,
+            .faq-grid,
+            .testimonials-grid,
+            .contact-grid,
+            .footer-content,
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dropdown-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid,
+            .certificates-grid,
+            .process-grid,
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                width: 90%;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar with Hamburger Menu -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo" onclick="changePage('home')">Islombek.dev</div>
+
+            <!-- 3 chiziqli hamburger menu -->
+            <div class="hamburger-menu" onclick="toggleMenu()">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+
+            <!-- Premium Mega Dropdown -->
+            <div class="nav-dropdown" id="navDropdown">
+                <div class="dropdown-grid">
+                    <div class="dropdown-item" onclick="changePage('home'); toggleMenu()">
+                        <i class="fas fa-home"></i>
+                        <span data-i18n="nav.home">Bosh sahifa</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('about'); toggleMenu()">
+                        <i class="fas fa-user"></i>
+                        <span data-i18n="nav.about">Men haqimda</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('projects'); toggleMenu()">
+                        <i class="fas fa-code"></i>
+                        <span data-i18n="nav.projects">Loyihalar</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('certificates'); toggleMenu()">
+                        <i class="fas fa-certificate"></i>
+                        <span data-i18n="nav.certificates">Sertifikatlar</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('skills'); toggleMenu()">
+                        <i class="fas fa-cogs"></i>
+                        <span data-i18n="nav.skills">Texnologiyalar</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('partners'); toggleMenu()">
+                        <i class="fas fa-handshake"></i>
+                        <span data-i18n="nav.partners">Hamkorlar</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('faq'); toggleMenu()">
+                        <i class="fas fa-question-circle"></i>
+                        <span data-i18n="nav.faq">FAQ</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('contact'); toggleMenu()">
+                        <i class="fas fa-envelope"></i>
+                        <span data-i18n="nav.contact">Download CW</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('testimonials'); toggleMenu()">
+                        <i class="fas fa-comments"></i>
+                        <span data-i18n="nav.testimonials">Fikrlar</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('process'); toggleMenu()">
+                        <i class="fas fa-tasks"></i>
+                        <span data-i18n="nav.process">Ish Jarayoni</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('stories'); toggleMenu()">
+                        <i class="fas fa-star"></i>
+                        <span data-i18n="nav.stories">Muvaffaqiyat</span>
+                    </div>
+                    <div class="dropdown-item" onclick="changePage('stats'); toggleMenu()">
+                        <i class="fas fa-chart-bar"></i>
+                        <span data-i18n="nav.stats">Statistika</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <div class="lang-selector">
+                    <div class="lang-toggle">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="lang-dropdown">
+                        <div class="lang-option active" onclick="changeLanguage('uz')">O'zbek</div>
+                        <div class="lang-option" onclick="changeLanguage('ru')">Русский</div>
+                        <div class="lang-option" onclick="changeLanguage('en')">English</div>
+                    </div>
+                </div>
+
+                <div class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </div>
+
+                <div class="admin-toggle" onclick="openAdminModal()">
+                    <i class="fas fa-lock"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content" data-aos="fade-right">
+                    <span class="hero-badge" data-i18n="hero.badge">🚀 Fullstack Developer</span>
+                    <h1 data-i18n="hero.title">Salom! Men Islombek</h1>
+                    <p data-i18n="hero.desc">Men tajribali frontend web dasturchiman. UI/UX dizayn, telegram botlar,
+                        mini ilovalar va web platformalar ishlab chiqish bilan shug'ullanaman. JavaScript, React,
+                        Node.js, MongoDB, va boshqa zamonaviy texnologiyalar bilan sizning orzuyingizdagi mahsulotni
+                        yaratishga tayyorman.</p>
+                    <div>
+                        <a href="#" class="btn-primary" onclick="changePage('projects')"
+                            data-i18n="hero.projectsBtn">Loyihalarim</a>
+                        <a href="index.2.html" class="btn-outline" onclick="inde"
+                            data-i18n="hero.contactBtn">Download CW</a>
+                    </div>
+                </div>
+                <div class="hero-image" data-aos="fade-left">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="about.title">Ma'lumotlar</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="about.subtitle">Men haqimda
+                batafsil ma'lumot</p>
+
+            <div class="info-grid">
+                <!-- Personal Info -->
+                <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="info-header">
+                        <div class="info-icon"><i class="fas fa-user"></i></div>
+                        <h3 data-i18n="about.personal.title">Qo'shimcha Ma'lumotlar</h3>
+                    </div>
+                    <ul class="info-list">
+                        <li><i class="fas fa-user"></i> <strong data-i18n="about.personal.name">Ismi:</strong> <span
+                                data-i18n="about.personal.nameValue">Islombek</span></li>
+                        <li><i class="fas fa-user-tag"></i> <strong
+                                data-i18n="about.personal.surname">Familiyasi:</strong> <span
+                                data-i18n="about.personal.surnameValue">Karimov</span></li>
+                        <li><i class="fas fa-map-marker-alt"></i> <strong data-i18n="about.personal.location">Yashash
+                                joyi:</strong> <span data-i18n="about.personal.locationValue">O'zbekiston</span></li>
+                        <li><i class="fas fa-phone"></i> <strong>Telefon:</strong> +998-432-88-28</li>
+                        <li><i class="fas fa-envelope"></i> <strong>Email:</strong> karimov790@gmail.com</li>
+                    </ul>
+                </div>
+
+                <!-- Stats -->
+                <div class="info-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="info-header">
+                        <div class="info-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Mentorlar Statistikasi</h3>
+                    </div>
+                    <ul class="info-list">
+                        <li><i class="fas fa-project-diagram"></i> <strong>100+</strong> Loyihalar</li>
+                        <li><i class="fas fa-clock"></i> <strong>5+</strong> Yil tajriba</li>
+                        <li><i class="fas fa-users"></i> <strong>1000+</strong> Foydalanuvchilar</li>
+                        <li><i class="fas fa-smile"></i> <strong>15+</strong> Mijozlar</li>
+                    </ul>
+                </div>
+
+                <!-- Mentors -->
+                <div class="info-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="info-header">
+                        <div class="info-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <h3 data-i18n="about.mentors.title">Mentorlar</h3>
+                    </div>
+                    <ul class="info-list">
+                        <li><i class="fas fa-user-graduate"></i> <strong>Rustambek</strong> - Frontend, UI/UX</li>
+                        <li><i class="fas fa-user-graduate"></i> <strong>Zoirjon</strong> - Fullstack, Node.js</li>
+                        <li><i class="fas fa-user-graduate"></i> <strong>Umidbek</strong> - React, TypeScript</li>
+                    </ul>
+                </div>
+
+                <!-- Experience -->
+                <div class="info-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="info-header">
+                        <div class="info-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3>Mentorlar Tajribasi</h3>
+                    </div>
+                    <ul class="info-list">
+                        <li><i class="fas fa-code"></i> <strong>Fullstack Dasturchi</strong> - Freelance (2022 -
+                            Hozirgacha)</li>
+                        <li><i class="fas fa-react"></i> <strong>Frontend Dasturchi</strong> - Tech Startup (2020 -
+                            2022)</li>
+                        <li><i class="fas fa-paint-brush"></i> <strong>UI/UX Dizayner</strong> - Design Studio (2019 -
+                            2020)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Detailed Mentors -->
+            <h3 class="section-title" style="font-size: 2.5rem; margin-top: 80px;">Mentorlar</h3>
+            <div class="mentors-grid">
+                <!-- Zoirjon -->
+                <div class="mentor-card" data-aos="flip-left">
+                    <div class="mentor-header">
+                        <div class="mentor-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>Zoirjon</h3>
+                        <p>Fullstack Mentor</p>
+                    </div>
+                    <div class="mentor-body">
+                        <p>Dasturlashning turli sohalari bo'yicha tajribali mutaxassis. 10 yildan ortiq fullstack
+                            dasturlash tajribasiga ega, xususan Node.js va MongoDB bo'yicha chuqur bilimga ega. Bir
+                            nechta muvaffaqiyatli loyihalarda mentor sifatida ishtirok etgan.</p>
+                        <div class="mentor-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span><strong>Ta'lim:</strong> Xorazm Xiva Shahar IT-PARK</span>
+                        </div>
+                        <div class="mentor-detail">
+                            <i class="fas fa-project-diagram"></i>
+                            <span><strong>Loyihalar:</strong> E-commerce platformasi, CRM tizimlari</span>
+                        </div>
+                        <div class="mentor-detail">
+                            <i class="fas fa-cogs"></i>
+                            <span><strong>Ko'nikmalar:</strong> Node.js, MongoDB, JavaScript, DevOps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rustambek -->
+                <div class="mentor-card" data-aos="flip-left" data-aos-delay="200">
+                    <div class="mentor-header">
+                        <div class="mentor-avatar">
+                            <i class="fas fa-user-ninja"></i>
+                        </div>
+                        <h3>Rustambek</h3>
+                        <p>Frontend Mentor</p>
+                    </div>
+                    <div class="mentor-body">
+                        <p>React.js va UI/UX dizayn bo'yicha mutaxassis. Figma va Adobe XD yordamida interaktiv
+                            prototiplar yaratishda katta tajribaga ega. Frontend dasturlash bo'yicha 7 yillik tajribasi
+                            bilan ko'plab startaplarga yordam bergan.</p>
+                        <div class="mentor-detail">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span><strong>Ta'lim:</strong> Xorazm Xiva Shahar IT-PARK</span>
+                        </div>
+                        <div class="mentor-detail">
+                            <i class="fas fa-project-diagram"></i>
+                            <span><strong>Loyihalar:</strong> Mobil ilova interfeyslari, SaaS platformalari</span>
+                        </div>
+                        <div class="mentor-detail">
+                            <i class="fas fa-cogs"></i>
+                            <span><strong>Ko'nikmalar:</strong> React.js, Figma, UI/UX, TypeScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS PAGE -->
+    <section id="projects" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="projects.title">🚀 Loyihalar</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="projects.subtitle">Mening eng
+                sara loyihalarim</p>
+
+            <div class="projects-grid" id="projectsContainer"></div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES PAGE -->
+    <section id="certificates" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="certificates.title">Sertifikatlar</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="certificates.subtitle">
+                Professional sertifikatlarim</p>
+
+            <div class="certificates-grid">
+                <div class="certificate-card" data-aos="zoom-in">
+                    <div class="certificate-image">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <div class="certificate-content">
+                        <h3>React.js Professional</h3>
+                        <div class="certificate-issuer">Coursera, 2023</div>
+                        <p>React.js va Redux bo'yicha kengaytirilgan kurs.</p>
+                        <span class="certificate-badge">Top 5%</span>
+                    </div>
+                </div>
+                <div class="certificate-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="certificate-image">
+                        <i class="fab fa-node"></i>
+                    </div>
+                    <div class="certificate-content">
+                        <h3>Node.js va MongoDB</h3>
+                        <div class="certificate-issuer">Udemy, 2022</div>
+                        <p>Backend dasturlash va ma'lumotlar bazasi bilan ishlash.</p>
+                        <span class="certificate-badge">Advanced</span>
+                    </div>
+                </div>
+                <div class="certificate-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="certificate-image">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="certificate-content">
+                        <h3>UI/UX Dizayn</h3>
+                        <div class="certificate-issuer">Skillshare, 2021</div>
+                        <p>Foydalanuvchi tajribasi dizayni bo'yicha amaliy kurs.</p>
+                        <span class="certificate-badge">Professional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS PAGE -->
+    <section id="skills" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="skills.title">Ko'nikmalar</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="skills.subtitle">Texnologik
+                stackim</p>
+
+            <div class="skills-cloud">
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">React</span>
+                <span class="skill-chip">Node.js</span>
+                <span class="skill-chip">MongoDB</span>
+                <span class="skill-chip">HTML</span>
+                <span class="skill-chip">UI/UX Design</span>
+                <span class="skill-chip">Telegram Bot</span>
+                <span class="skill-chip">Bootstrap</span>
+                <span class="skill-chip">Css</span>
+                <span class="skill-chip">Sass</span>
+                <span class="skill-chip">TypeScript</span>
+                <span class="skill-chip">Next.js</span>
+                <span class="skill-chip">Express</span>
+                <span class="skill-chip">Three.js</span>
+                <span class="skill-chip">Figma</span>
+                <span class="skill-chip">Redux</span>
+                <span class="skill-chip">Git</span>
+                <span class="skill-chip">Docker</span>
+            </div>
+
+            <h3 class="section-title" style="font-size: 2.5rem; margin-top: 80px;">Texnologiya Stacki</h3>
+            <div class="skills-cloud">
+                <span class="skill-chip">React.js</span>
+                <span class="skill-chip">Node.js</span>
+                <span class="skill-chip">MongoDB</span>
+                <span class="skill-chip">Express.js</span>
+                <span class="skill-chip">Figma</span>
+                <span class="skill-chip">Three.js</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS PAGE -->
+    <section id="partners" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="partners.title">Hamkorlar</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="partners.subtitle">Men bilan
+                hamkorlik qilgan tashkilotlar</p>
+
+            <div class="partners-grid">
+                <div class="partner-card" data-aos="fade-up">
+                    <div class="partner-icon"><i class="fas fa-building"></i></div>
+                    <h3>Tech Startup</h3>
+                    <p>Interaktiv veb-saytlar va API'lar ishlab chiqarishda hamkorlik.</p>
+                </div>
+                <div class="partner-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="partner-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h3>E-commerce Mijoz</h3>
+                    <p>Online savdo platformasi uchun fullstack yechimlar.</p>
+                </div>
+                <div class="partner-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="partner-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>Design Agency</h3>
+                    <p>UI/UX dizayn va prototiplash bo'yicha hamkorlik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ PAGE -->
+    <section id="faq" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="faq.title">Tez-tez So'raladigan Savollar</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="faq.subtitle">FAQ</p>
+
+            <div class="faq-grid">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <h3>Qanday loyihalar bilan ishlayman?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Veb-saytlar, mobil ilovalar, Telegram botlar va UI/UX dizayn loyihalari.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <h3>Vaqt va narx qanday hisoblanadi?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Loyiha murakkabligiga qarab individual kelishiladi.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <h3>Texnik yordam ko'rsatasizmi?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ha, loyiha tugaganidan keyin ham qo'llab-quvvatlash xizmati mavjud.</p>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <h3>Qanday texnologiyalardan foydalanasiz?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>JavaScript, React, Node.js, MongoDB, Figma va boshqalar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS PAGE -->
+    <section id="testimonials" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="testimonials.title">Mijozlar Fikrlari</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="testimonials.subtitle">
+                Mijozlarimning fikrlari</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <p class="testimonial-text">"Islombek bilan ishlash ajoyib tajriba bo'ldi. U professional va ijodiy
+                        yondashuvi bilan loyihamizni keyingi bosqichga olib chiqdi."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">O</div>
+                        <div class="author-info">
+                            <h4>Omonbayev Otanazar</h4>
+                            <p>Mijoz</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <p class="testimonial-text">"Uning Html va Cssdagi tajribasi loyihamizni tez va sifatli yakunlashga
+                        yordam berdi. Albatta, yana hamkorlik qilamiz!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Atabekov Sanjarbek</h4>
+                            <p>Mijoz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS PAGE -->
+    <section id="process" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="process.title">Ish Jarayoni</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="process.subtitle">Loyihalar
+                qanday amalga oshiriladi</p>
+
+            <div class="process-grid">
+                <div class="process-card" data-aos="fade-up">
+                    <div class="process-number">1</div>
+                    <h3>Tahlil</h3>
+                    <p>Mijoz ehtiyojlarini o'rganish va loyiha rejasini tuzish.</p>
+                </div>
+                <div class="process-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-number">2</div>
+                    <h3>Dizayn</h3>
+                    <p>Figma yordamida interaktiv prototiplar yaratish.</p>
+                </div>
+                <div class="process-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-number">3</div>
+                    <h3>Kodlash</h3>
+                    <p>React, Node.js va boshqa texnologiyalar bilan ishlash.</p>
+                </div>
+                <div class="process-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="process-number">4</div>
+                    <h3>Test</h3>
+                    <p>Loyiha sinovdan o'tkazish va optimallashtirish.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORIES PAGE -->
+    <section id="stories" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="stories.title">Muvaffaqiyat Hikoyalari</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="stories.subtitle">
+                Muvaffaqiyatli loyihalarim</p>
+
+            <div class="stories-grid">
+                <div class="story-card" data-aos="fade-up">
+                    <div class="story-image"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="story-content">
+                        <h3>E-commerce Platformasi</h3>
+                        <p>React va Node.js asosida yaratilgan savdo platformasi 1000+ foydalanuvchiga xizmat ko'rsatdi.
+                        </p>
+                    </div>
+                </div>
+                <div class="story-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="story-image"><i class="fab fa-telegram"></i></div>
+                    <div class="story-content">
+                        <h3>Telegram Bot</h3>
+                        <p>Avtomatlashtirilgan mijozlar xizmati boti, 500+ foydalanuvchi bilan ishladi.</p>
+                    </div>
+                </div>
+                <div class="story-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="story-image"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="story-content">
+                        <h3>Mobil Ilova Dizayni</h3>
+                        <p>Figma'da ishlab chiqilgan UI/UX dizayn startup uchun $50K investitsiya jalb qildi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS PAGE -->
+    <section id="stats" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="stats.title">Statistika</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="stats.subtitle">Mening
+                statistik ko'rsatkichlarim</p>
+
+            <div class="stats-grid">
+                <div class="stat-card" data-aos="fade-up">
+                    <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label" data-i18n="stats.projects">Loyihalar</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label" data-i18n="stats.clients">Mijozlar</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label" data-i18n="stats.experience">Yil tajriba</div>
+                </div>
+                <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-icon"><i class="fas fa-certificate"></i></div>
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label" data-i18n="stats.certificates">Sertifikatlar</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page-section" style="display: none;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-i18n="contact.title">Download CW</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-i18n="contact.subtitle">Men bilan
+                Download CWingiz mumkin</p>
+
+            <div class="contact-grid">
+                <div class="contact-form" data-aos="fade-right">
+                    <form onsubmit="sendMessage(event)">
+                        <div class="form-group">
+                            <label data-i18n="contact.form.name">Ismingiz</label>
+                            <input type="text" id="contactName" placeholder="Ismingizni kiriting" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="contact.form.email">Email</label>
+                            <input type="email" id="contactEmail" placeholder="Emailingizni kiriting" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="contact.form.subject">Mavzu</label>
+                            <input type="text" id="contactSubject" placeholder="Mavzuni kiriting" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="contact.form.message">Xabar</label>
+                            <textarea id="contactMessage" rows="5" placeholder="Xabaringizni yozing"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;"
+                            data-i18n="contact.form.send">Yuborish</button>
+                    </form>
+                </div>
+                <div class="contact-info" data-aos="fade-left">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4 data-i18n="contact.location">Manzil</h4>
+                            <p data-i18n="contact.locationValue">Xiva, Xorazm, O'zbekiston</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>+998-432-88-28</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>karimov790@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon"><i class="fab fa-telegram"></i></div>
+                        <div>
+                            <h4>Telegram</h4>
+                            <p>@islombek_dev</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Islombek Karimov</h3>
+                    <p data-i18n="footer.desc">Fullstack dasturchi, UI/UX dizayner. 5+ yillik tajriba.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 data-i18n="footer.quickLinks">Tez havolalar</h3>
+                    <ul>
+                        <li><a href="#" onclick="changePage('home')" data-i18n="nav.home">Bosh sahifa</a></li>
+                        <li><a href="#" onclick="changePage('about')" data-i18n="nav.about">Men haqimda</a></li>
+                        <li><a href="#" onclick="changePage('projects')" data-i18n="nav.projects">Loyihalar</a></li>
+                        <li><a href="#" onclick="changePage('contact')" data-i18n="nav.contact">Download CW</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 data-i18n="footer.contact">Kontakt</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +998-432-88-28</li>
+                        <li><i class="fas fa-envelope"></i> karimov790@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <span data-i18n="contact.locationValue">Xiva,
+                                Xorazm</span></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 data-i18n="footer.workingHours">Ish vaqti</h3>
+                    <ul>
+                        <li data-i18n="footer.weekdays">Dushanba - Juma: 9:00 - 18:00</li>
+                        <li data-i18n="footer.saturday">Shanba: 10:00 - 15:00</li>
+                        <li data-i18n="footer.sunday">Yakshanba: Dam olish</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2024 Islombek Karimov. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div class="premium-modal" id="projectModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeProjectModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ULTRA ADMIN MODAL - Full Control -->
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-content">
+            <span class="modal-close" onclick="closeAdminModal()">&times;</span>
+
+            <div id="adminLoginForm">
+                <h2 style="text-align: center; font-size: 3rem; margin-bottom: 40px;" data-i18n="admin.login">Admin
+                    Panel</h2>
+                <form onsubmit="handleAdminLogin(event)">
+                    <div class="form-group">
+                        <label data-i18n="admin.username" style="font-size: 1.2rem;">Login</label>
+                        <input type="text" id="adminUsername" value="admin" required style="font-size: 1.2rem;">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="admin.password" style="font-size: 1.2rem;">Parol</label>
+                        <input type="password" id="adminPassword" value="admin123" required style="font-size: 1.2rem;">
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.3rem;"
+                        data-i18n="admin.loginBtn">Kirish</button>
+                </form>
+            </div>
+
+            <div id="adminPanel" style="display: none;">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px;">Saytni Boshqarish</h2>
+
+                <!-- Admin Tabs -->
+                <div class="admin-tabs">
+                    <div class="admin-tab active" onclick="switchAdminTab('projects')">Loyihalar</div>
+                    <div class="admin-tab" onclick="switchAdminTab('certificates')">Sertifikatlar</div>
+                    <div class="admin-tab" onclick="switchAdminTab('skills')">Texnologiyalar</div>
+                    <div class="admin-tab" onclick="switchAdminTab('mentors')">Mentorlar</div>
+                    <div class="admin-tab" onclick="switchAdminTab('partners')">Hamkorlar</div>
+                    <div class="admin-tab" onclick="switchAdminTab('faq')">FAQ</div>
+                    <div class="admin-tab" onclick="switchAdminTab('testimonials')">Fikrlar</div>
+                    <div class="admin-tab" onclick="switchAdminTab('stats')">Statistika</div>
+                    <div class="admin-tab" onclick="switchAdminTab('contact')">Kontakt</div>
+                </div>
+
+                <!-- Projects Panel -->
+                <div id="adminProjects" class="admin-panel active">
+                    <h3 style="margin-bottom: 30px;">Loyihalarni boshqarish</h3>
+
+                    <form onsubmit="saveProject(event)" class="admin-form">
+                        <input type="hidden" id="projectId">
+                        <div class="admin-form-group">
+                            <label>Loyiha nomi</label>
+                            <input type="text" id="projectName" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Tavsif</label>
+                            <textarea id="projectDesc" rows="3" required></textarea>
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Texnologiyalar (vergul bilan)</label>
+                            <input type="text" id="projectTech" placeholder="React, Node.js, MongoDB">
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Sana</label>
+                            <input type="text" id="projectDate" placeholder="2024">
+                        </div>
+                        <div class="admin-form-group">
+                            <label>Icon (emoji)</label>
+                            <input type="text" id="projectIcon" value="🚀">
+                        </div>
+                        <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%;">Saqlash</button>
+                    </form>
+
+                    <div class="projects-list" id="projectsList" style="margin-top: 40px;"></div>
+                </div>
+
+                <!-- Certificates Panel -->
+                <div id="adminCertificates" class="admin-panel">
+                    <h3 style="margin-bottom: 30px;">Sertifikatlarni boshqarish</h3>
+                    <div id="certificatesList"></div>
+                </div>
+
+                <!-- Skills Panel -->
+                <div id="adminSkills" class="admin-panel">
+                    <h3 style="margin-bottom: 30px;">Texnologiyalarni boshqarish</h3>
+                    <div id="skillsList"></div>
+                </div>
+
+                <!-- Mentors Panel -->
+                <div id="adminMentors" class="admin-panel">
+                    <h3 style="margin-bottom: 30px;">Mentorlarni boshqarish</h3>
+                    <div id="mentorsList"></div>
+                </div>
+
+                <!-- Partners Panel -->
+                <div id="adminPartners" class="admin-panel">
+                    <h3 style="margin-bottom: 30px;">Hamkorlarni boshqarish</h3>
+                    <div id="partnersList"></div>
+                </div>
+
+                <!-- FAQ Panel -->
+                <div id="adminFaq" class="admin-panel">
+                    <h3 style="margin-bottom: 30px;">FAQ boshqarish</h3>
+                    <div id="faqList"></div>
+                </div>
+
+                <!-- Testimonials Panel -->
+                <div id="adminTestimonials" class="admin-panel">
+                    <h3 style="margin-bottom: 30px;">Fikrlarni boshqarish</h3>
+                    <div id="testimonialsList"></div>
+                </div>
+
+                <!-- Stats Panel -->
+                <div id="adminStats" class="admin-panel">
+                    <h3 style="margin-bottom: 30px;">Statistikani boshqarish</h3>
+                    <div id="statsList"></div>
+                </div>
+
+                <!-- Contact Panel -->
+                <div id="adminContact" class="admin-panel">
+                    <h3 style="margin-bottom: 30px;">Kontakt ma'lumotlarini boshqarish</h3>
+                    <div id="contactList"></div>
+                </div>
+
+                <button class="btn-outline" onclick="logout()"
+                    style="width: 100%; margin-top: 40px; font-size: 1.2rem;">Chiqish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-in-out'
+        });
+
+        // ==================== TRANSLATIONS ====================
+        const translations = {
+            uz: {
+                nav: {
+                    home: "Bosh sahifa",
+                    about: "Ma'lumotlar",
+                    projects: "Loyihalar",
+                    certificates: "Sertifikatlar",
+                    skills: "Texnologiyalar",
+                    partners: "Hamkorlar",
+                    faq: "FAQ",
+                    contact: "Download CW",
+                    testimonials: "Fikrlar",
+                    process: "Ish Jarayoni",
+                    stories: "Muvaffaqiyat",
+                    stats: "Statistika"
+                },
+                hero: {
+                    badge: "Fullstack Developer",
+                    title: "Salom! Men Islombek",
+                    desc: "Men tajribali frontend web dasturchiman. UI/UX dizayn, telegram botlar, mini ilovalar va web platformalar ishlab chiqish bilan shug'ullanaman. JavaScript, React, Node.js, MongoDB, va boshqa zamonaviy texnologiyalar bilan sizning orzuyingizdagi mahsulotni yaratishga tayyorman.",
+                    projectsBtn: "Loyihalarim",
+                    contactBtn: "Download CW"
+                },
+                about: {
+                    title: "Ma'lumotlar",
+                    subtitle: "Men haqimda batafsil ma'lumot",
+                    personal: {
+                        title: "Qo'shimcha Ma'lumotlar",
+                        name: "Ismi:",
+                        nameValue: "Islombek",
+                        surname: "Familiyasi:",
+                        surnameValue: "Karimov",
+                        location: "Yashash joyi:",
+                        locationValue: "O'zbekiston"
+                    },
+                    mentors: {
+                        title: "Mentorlar"
+                    }
+                },
+                projects: {
+                    title: "Loyihalar",
+                    subtitle: "Mening eng sara loyihalarim"
+                },
+                certificates: {
+                    title: "Sertifikatlar",
+                    subtitle: "Professional sertifikatlarim"
+                },
+                skills: {
+                    title: "Ko'nikmalar",
+                    subtitle: "Texnologik stackim"
+                },
+                partners: {
+                    title: "Hamkorlar",
+                    subtitle: "Men bilan hamkorlik qilgan tashkilotlar"
+                },
+                faq: {
+                    title: "Tez-tez So'raladigan Savollar",
+                    subtitle: "FAQ"
+                },
+                testimonials: {
+                    title: "Mijozlar Fikrlari",
+                    subtitle: "Mijozlarimning fikrlari"
+                },
+                process: {
+                    title: "Ish Jarayoni",
+                    subtitle: "Loyihalar qanday amalga oshiriladi"
+                },
+                stories: {
+                    title: "Muvaffaqiyat Hikoyalari",
+                    subtitle: "Muvaffaqiyatli loyihalarim"
+                },
+                stats: {
+                    title: "Statistika",
+                    subtitle: "Mening statistik ko'rsatkichlarim",
+                    projects: "Loyihalar",
+                    clients: "Mijozlar",
+                    experience: "Yil tajriba",
+                    certificates: "Sertifikatlar"
+                },
+                contact: {
+                    title: "Download CW",
+                    subtitle: "Men bilan Download CWingiz mumkin",
+                    location: "Manzil",
+                    locationValue: "Xiva, Xorazm, O'zbekiston",
+                    form: {
+                        name: "Ismingiz",
+                        email: "Email",
+                        subject: "Mavzu",
+                        message: "Xabar",
+                        send: "Yuborish"
+                    }
+                },
+                footer: {
+                    desc: "Fullstack dasturchi, UI/UX dizayner. 5+ yillik tajriba.",
+                    quickLinks: "Tez havolalar",
+                    contact: "Kontakt",
+                    workingHours: "Ish vaqti",
+                    weekdays: "Dushanba - Juma: 9:00 - 18:00",
+                    saturday: "Shanba: 10:00 - 15:00",
+                    sunday: "Yakshanba: Dam olish",
+                    rights: "Barcha huquqlar himoyalangan."
+                },
+                admin: {
+                    login: "Admin Panel",
+                    username: "Login",
+                    password: "Parol",
+                    loginBtn: "Kirish"
+                }
+            },
+            ru: {
+                nav: {
+                    home: "Главная",
+                    about: "Информация",
+                    projects: "Проекты",
+                    certificates: "Сертификаты",
+                    skills: "Технологии",
+                    partners: "Партнеры",
+                    faq: "FAQ",
+                    contact: "Контакты",
+                    testimonials: "Отзывы",
+                    process: "Процесс",
+                    stories: "Успехи",
+                    stats: "Статистика"
+                },
+                hero: {
+                    badge: "Fullstack Разработчик",
+                    title: "Привет! Я Исломбек",
+                    desc: "Я опытный frontend веб-разработчик. Занимаюсь UI/UX дизайном, Telegram ботами, мини-приложениями и веб-платформами. Готов создать продукт вашей мечты с JavaScript, React, Node.js, MongoDB и другими современными технологиями.",
+                    projectsBtn: "Мои проекты",
+                    contactBtn: "Связаться"
+                },
+                about: {
+                    title: "Информация",
+                    subtitle: "Подробная информация обо мне",
+                    personal: {
+                        title: "Дополнительная информация",
+                        name: "Имя:",
+                        nameValue: "Исломбек",
+                        surname: "Фамилия:",
+                        surnameValue: "Каримов",
+                        location: "Место жительства:",
+                        locationValue: "Узбекистан"
+                    },
+                    mentors: {
+                        title: "Менторы"
+                    }
+                },
+                projects: {
+                    title: "Проекты",
+                    subtitle: "Мои лучшие проекты"
+                },
+                certificates: {
+                    title: "Сертификаты",
+                    subtitle: "Мои профессиональные сертификаты"
+                },
+                skills: {
+                    title: "Навыки",
+                    subtitle: "Мой технологический стек"
+                },
+                partners: {
+                    title: "Партнеры",
+                    subtitle: "Организации, с которыми я сотрудничал"
+                },
+                faq: {
+                    title: "Часто задаваемые вопросы",
+                    subtitle: "FAQ"
+                },
+                testimonials: {
+                    title: "Отзывы клиентов",
+                    subtitle: "Отзывы моих клиентов"
+                },
+                process: {
+                    title: "Процесс работы",
+                    subtitle: "Как реализуются проекты"
+                },
+                stories: {
+                    title: "Истории успеха",
+                    subtitle: "Мои успешные проекты"
+                },
+                stats: {
+                    title: "Статистика",
+                    subtitle: "Мои статистические показатели",
+                    projects: "Проекты",
+                    clients: "Клиенты",
+                    experience: "Лет опыта",
+                    certificates: "Сертификаты"
+                },
+                contact: {
+                    title: "Контакты",
+                    subtitle: "Вы можете связаться со мной",
+                    location: "Адрес",
+                    locationValue: "Хива, Хорезм, Узбекистан",
+                    form: {
+                        name: "Ваше имя",
+                        email: "Email",
+                        subject: "Тема",
+                        message: "Сообщение",
+                        send: "Отправить"
+                    }
+                },
+                footer: {
+                    desc: "Fullstack разработчик, UI/UX дизайнер. 5+ лет опыта.",
+                    quickLinks: "Быстрые ссылки",
+                    contact: "Контакты",
+                    workingHours: "Рабочее время",
+                    weekdays: "Пн - Пт: 9:00 - 18:00",
+                    saturday: "Сб: 10:00 - 15:00",
+                    sunday: "Вс: Выходной",
+                    rights: "Все права защищены."
+                },
+                admin: {
+                    login: "Админ Панель",
+                    username: "Логин",
+                    password: "Пароль",
+                    loginBtn: "Войти"
+                }
+            },
+            en: {
+                nav: {
+                    home: "Home",
+                    about: "Info",
+                    projects: "Projects",
+                    certificates: "Certificates",
+                    skills: "Skills",
+                    partners: "Partners",
+                    faq: "FAQ",
+                    contact: "Contact",
+                    testimonials: "Testimonials",
+                    process: "Process",
+                    stories: "Stories",
+                    stats: "Stats"
+                },
+                hero: {
+                    badge: "Fullstack Developer",
+                    title: "Hello! I'm Islombek",
+                    desc: "I am an experienced frontend web developer. I work with UI/UX design, Telegram bots, mini-apps and web platforms. Ready to create your dream product with JavaScript, React, Node.js, MongoDB and other modern technologies.",
+                    projectsBtn: "My Projects",
+                    contactBtn: "Contact Me"
+                },
+                about: {
+                    title: "Information",
+                    subtitle: "Detailed information about me",
+                    personal: {
+                        title: "Additional Information",
+                        name: "Name:",
+                        nameValue: "Islombek",
+                        surname: "Surname:",
+                        surnameValue: "Karimov",
+                        location: "Location:",
+                        locationValue: "Uzbekistan"
+                    },
+                    mentors: {
+                        title: "Mentors"
+                    }
+                },
+                projects: {
+                    title: "Projects",
+                    subtitle: "My best projects"
+                },
+                certificates: {
+                    title: "Certificates",
+                    subtitle: "My professional certificates"
+                },
+                skills: {
+                    title: "Skills",
+                    subtitle: "My tech stack"
+                },
+                partners: {
+                    title: "Partners",
+                    subtitle: "Organizations I've collaborated with"
+                },
+                faq: {
+                    title: "Frequently Asked Questions",
+                    subtitle: "FAQ"
+                },
+                testimonials: {
+                    title: "Testimonials",
+                    subtitle: "Feedback from my clients"
+                },
+                process: {
+                    title: "Work Process",
+                    subtitle: "How projects are implemented"
+                },
+                stories: {
+                    title: "Success Stories",
+                    subtitle: "My successful projects"
+                },
+                stats: {
+                    title: "Statistics",
+                    subtitle: "My statistical indicators",
+                    projects: "Projects",
+                    clients: "Clients",
+                    experience: "Years Exp",
+                    certificates: "Certificates"
+                },
+                contact: {
+                    title: "Contact",
+                    subtitle: "You can contact me",
+                    location: "Location",
+                    locationValue: "Khiva, Khorezm, Uzbekistan",
+                    form: {
+                        name: "Your Name",
+                        email: "Email",
+                        subject: "Subject",
+                        message: "Message",
+                        send: "Send"
+                    }
+                },
+                footer: {
+                    desc: "Fullstack developer, UI/UX designer. 5+ years experience.",
+                    quickLinks: "Quick Links",
+                    contact: "Contact",
+                    workingHours: "Working Hours",
+                    weekdays: "Mon - Fri: 9:00 - 18:00",
+                    saturday: "Sat: 10:00 - 15:00",
+                    sunday: "Sun: Day off",
+                    rights: "All rights reserved."
+                },
+                admin: {
+                    login: "Admin Panel",
+                    username: "Username",
+                    password: "Password",
+                    loginBtn: "Login"
+                }
+            }
+        };
+
+        // ==================== LANGUAGE ====================
+        let currentLang = localStorage.getItem('language') || 'uz';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+
+            document.querySelectorAll('.lang-option').forEach(opt => opt.classList.remove('active'));
+            document.querySelectorAll('.lang-option')[lang === 'uz' ? 0 : lang === 'ru' ? 1 : 2].classList.add('active');
+
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const keys = element.getAttribute('data-i18n').split('.');
+                let value = translations[lang];
+                keys.forEach(key => value = value?.[key]);
+                if (value) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = value;
+                    } else {
+                        element.textContent = value;
+                    }
+                }
+            });
+        }
+
+        // ==================== THEME ====================
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const icon = document.querySelector('.theme-toggle i');
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            document.querySelector('.theme-toggle i').className = 'fas fa-sun';
+        }
+
+        // ==================== HAMBURGER MENU ====================
+        function toggleMenu() {
+            const menu = document.getElementById('navDropdown');
+            const hamburger = document.querySelector('.hamburger-menu');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        window.addEventListener('click', function (e) {
+            const menu = document.getElementById('navDropdown');
+            const hamburger = document.querySelector('.hamburger-menu');
+            if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+                menu.classList.remove('active');
+                hamburger.classList.remove('active');
+            }
+        });
+
+        // ==================== PAGE NAVIGATION ====================
+        let currentPage = 'home';
+
+        function changePage(page) {
+            currentPage = page;
+            document.querySelectorAll('.page-section').forEach(s => s.style.display = 'none');
+            document.getElementById(page).style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('navDropdown').classList.remove('active');
+            document.querySelector('.hamburger-menu').classList.remove('active');
+        }
+
+        // ==================== PROJECTS ====================
+        let projects = JSON.parse(localStorage.getItem('projects')) || [
+            {
+                id: 1,
+                name: "Barcelona sayti haqida",
+                desc: "HTML/CSS asosida yaratilgan 3D effektli loyiha",
+                tech: ["HTML", "CSS", "JavaScript"],
+                date: "2024",
+                icon: "⚽"
+            },
+            {
+                id: 2,
+                name: "Interactive 3D Dragon",
+                desc: "Interaktiv 3D dragon modeli bilan loyiha",
+                tech: ["Three.js", "JavaScript", "WebGL"],
+                date: "2024",
+                icon: "🐉"
+            },
+            {
+                id: 3,
+                name: "Yurak animatsiyasi",
+                desc: "Siz buni korib hayratlanishingiz mumkin",
+                tech: ["After Effects", "JavaScript", "HTML"],
+                date: "2023",
+                icon: "❤️"
+            },
+            {
+                id: 4,
+                name: "E-commerce Platform",
+                desc: "React va Node.js asosida yaratilgan savdo platformasi",
+                tech: ["React", "Node.js", "MongoDB"],
+                date: "2024",
+                icon: "🛒"
+            }
+        ];
+
+        function displayProjects() {
+            const container = document.getElementById('projectsContainer');
+            if (container) {
+                container.innerHTML = projects.map(project => `
+                    <div class="project-card" onclick="openProjectModal(${project.id})" data-aos="fade-up">
+                        <div class="project-image">${project.icon}</div>
+                        <div class="project-content">
+                            <h3>${project.name}</h3>
+                            <p class="project-preview">${project.desc.substring(0, 50)}...</p>
+                            <div class="project-tags">
+                                ${project.tech.slice(0, 3).map(t => `<span class="project-tag">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openProjectModal(id) {
+            const project = projects.find(p => p.id === id);
+            const modal = document.getElementById('projectModal');
+            const content = document.getElementById('modalContent');
+
+            content.innerHTML = `
+                <div style="font-size: 5rem; text-align: center;">${project.icon}</div>
+                <h2 class="modal-title" style="font-size: 2.5rem;">${project.name}</h2>
+                <p class="modal-desc" style="font-size: 1.2rem;">${project.desc}</p>
+                <div class="modal-tags">
+                    ${project.tech.map(t => `<span class="modal-tag">${t}</span>`).join('')}
+                </div>
+                <div class="modal-date"><i class="fas fa-calendar"></i> ${project.date}</div>
+                <a href="#" class="modal-link" onclick="closeProjectModal()">Batafsil</a>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.remove('active');
+        }
+
+        // ==================== FAQ ====================
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+
+        // ==================== ADMIN PANEL ====================
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.add('active');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.remove('active');
+            document.getElementById('adminLoginForm').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            if (username === 'admin' && password === 'admin123') {
+                document.getElementById('adminLoginForm').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                loadAdminProjects();
+            } else {
+                alert('Login yoki parol xato! (admin / admin123)');
+            }
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+            document.querySelector(`.admin-tab[onclick="switchAdminTab('${tab}')"]`).classList.add('active');
+            document.getElementById(`admin${tab.charAt(0).toUpperCase() + tab.slice(1)}`).classList.add('active');
+        }
+
+        function loadAdminProjects() {
+            const list = document.getElementById('projectsList');
+            if (list) {
+                list.innerHTML = projects.map(p => `
+                    <div class="admin-item">
+                        <div class="admin-item-info">
+                            <h4>${p.name}</h4>
+                            <p>${p.date} | ${p.tech.join(', ')}</p>
+                        </div>
+                        <div class="admin-actions">
+                            <button class="admin-btn admin-btn-primary" onclick="editProject(${p.id})"><i class="fas fa-edit"></i></button>
+                            <button class="admin-btn admin-btn-danger" onclick="deleteProject(${p.id})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function saveProject(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('projectId').value;
+            const tech = document.getElementById('projectTech').value.split(',').map(t => t.trim());
+
+            const project = {
+                id: id ? parseInt(id) : Date.now(),
+                name: document.getElementById('projectName').value,
+                desc: document.getElementById('projectDesc').value,
+                tech: tech,
+                date: document.getElementById('projectDate').value,
+                icon: document.getElementById('projectIcon').value || '🚀'
+            };
+
+            if (id) {
+                const index = projects.findIndex(p => p.id === parseInt(id));
+                projects[index] = project;
+            } else {
+                projects.push(project);
+            }
+
+            localStorage.setItem('projects', JSON.stringify(projects));
+
+            document.getElementById('projectId').value = '';
+            document.getElementById('projectName').value = '';
+            document.getElementById('projectDesc').value = '';
+            document.getElementById('projectTech').value = '';
+            document.getElementById('projectDate').value = '';
+            document.getElementById('projectIcon').value = '🚀';
+
+            displayProjects();
+            loadAdminProjects();
+        }
+
+        function editProject(id) {
+            const project = projects.find(p => p.id === id);
+            document.getElementById('projectId').value = project.id;
+            document.getElementById('projectName').value = project.name;
+            document.getElementById('projectDesc').value = project.desc;
+            document.getElementById('projectTech').value = project.tech.join(', ');
+            document.getElementById('projectDate').value = project.date;
+            document.getElementById('projectIcon').value = project.icon;
+            switchAdminTab('projects');
+        }
+
+        function deleteProject(id) {
+            if (confirm('O\'chirilsinmi?')) {
+                projects = projects.filter(p => p.id !== id);
+                localStorage.setItem('projects', JSON.stringify(projects));
+                displayProjects();
+                loadAdminProjects();
+            }
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            alert('Xabaringiz yuborildi! Tez orada siz bilan bog\'lanamiz.');
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+        }
+
+        function logout() {
+            document.getElementById('adminLoginForm').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            displayProjects();
+            changeLanguage(currentLang);
+            changePage('home');
+        });
+    </script>
+</body>
+
+</html>
